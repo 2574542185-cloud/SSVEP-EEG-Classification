@@ -1,0 +1,2 @@
+model,seconds,seed,accuracy,macro_f1,itr,ms,epoch,params,device
+CNN+GRU-ODE,2.0,42,0.9375,0.9376260686113926,139.62901168774377,455.99466856926614,29,34100,cuda:0

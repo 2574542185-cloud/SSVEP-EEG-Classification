@@ -1,0 +1,3 @@
+from_seconds,to_seconds,paired_trials,wrong_to_correct,correct_to_wrong,both_correct,both_wrong,net_correct
+0.5,1,2800,1260,74,885,581,1186
+1,2,2800,526,46,2099,129,480

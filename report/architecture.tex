@@ -1,0 +1,34 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth,
+    every node/.style={font=\sffamily\fontsize{8.4}{10.3}\selectfont,text=ink,align=center},
+    flow/.style={draw=deep,line width=.77pt,-{Stealth[length=4pt,width=4.1pt]}},
+    module/.style={rectangle,rounded corners=1.5pt,fill=deep!4,draw=deep!72,line width=.6pt,inner sep=3pt},
+    route/.style={module,fill=sea!5,draw=sea!85},
+    tag/.style={font=\sffamily\fontsize{7.7}{9.0}\selectfont,text=deep,inner sep=1pt}]
+\node[module,minimum width=60pt,minimum height=44pt] (in) at (30,0)
+     {\textbf{九通道脑电}\\[1.5pt]带通与标准化\\[-.3pt]$9\times500$};
+\node[module,minimum width=102pt,minimum height=71pt] (cnn) at (126,0) {};
+\node at (126,24) {\textbf{多尺度卷积}};
+\foreach \x/\k in {96/31,126/63,156/125}
+    \node[fill=deep!12,minimum width=26pt,minimum height=13pt,inner sep=1pt] at (\x,7) {\k};
+\node at (126,-15) {拼接与逐点卷积\\平均池化，步长 2};
+\node[module,minimum width=79pt,minimum height=44pt] (ode) at (231.5,0)
+     {\textbf{GRU-ODE}\\[1.5pt]线性插值与 RK4\\[-.3pt]$250\times32$};
+\node[route,minimum width=110pt,minimum height=31pt] (time) at (353,21)
+     {\textbf{时间分支}\\均值、最大值 $\to$ 64 维};
+\node[route,minimum width=110pt,minimum height=31pt] (freq) at (353,-21)
+     {\textbf{频率分支}\\谐波投影 $\to$ 每类 288 维};
+\node[circle,draw=sea,line width=.8pt,fill=sea!7,inner sep=2.1pt,font=\large] (sum) at (441,0) {$+$};
+\node[minimum width=50pt,minimum height=37pt,rounded corners=1.5pt,fill=deep,text=white] (out) at (490,0)
+     {\textbf{目标编号}\\[1pt]1--40};
+\draw[flow] (in.east)--(cnn.west);
+\draw[flow] (cnn.east)--(ode.west);
+\draw[flow] (ode.east)--(284,0)|-(time.west);
+\draw[flow] (284,0)|-(freq.west);
+\fill[deep] (284,0) circle[radius=1.6pt];
+\draw[flow] (time.east)-|(sum.north);
+\draw[flow] (freq.east)-|(sum.south);
+\node[tag] at (425,29) {40 维};
+\node[tag] at (425,-29) {40 维};
+\draw[flow] (sum.east)--(out.west);
+\end{tikzpicture}}
