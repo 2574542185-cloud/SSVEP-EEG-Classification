@@ -1,0 +1,41 @@
+# Benchmark EEG and downloaded archives
+/data/
+*.mat
+*.7z
+*.rar
+*.zip
+Sub_info.txt
+
+# Only the three report checkpoints are tracked
+*.pt
+*.pth
+!/checkpoint/GRUODE_0.5s.pth
+!/checkpoint/GRUODE_1s.pth
+!/checkpoint/GRUODE_2s.pth
+*.npy
+*.npz
+*.ckpt
+/runs/
+/.archive/
+/results/20*/
+
+# Python, TeX, IDEs and local configuration
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.mpl/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+*.err
+*.aux
+*.out
+*.synctex.gz
+*.tmp
+.DS_Store
+Thumbs.db
