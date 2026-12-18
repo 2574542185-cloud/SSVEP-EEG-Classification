@@ -6,12 +6,15 @@
 *.zip
 Sub_info.txt
 
-# Only the three report checkpoints are tracked
+# Original and retrained SSVEP checkpoints
 *.pt
 *.pth
 !/checkpoint/GRUODE_0.5s.pth
 !/checkpoint/GRUODE_1s.pth
 !/checkpoint/GRUODE_2s.pth
+!/checkpoint/rerun_no_fp.pth
+!/checkpoint/rerun_linear.pth
+!/checkpoint/rerun_dual.pth
 *.npy
 *.npz
 *.ckpt
