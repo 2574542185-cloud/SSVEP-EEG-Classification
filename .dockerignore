@@ -5,11 +5,16 @@
 !ssvep/*.py
 !checkpoint/
 !checkpoint/GRUODE_*s.pth
+!checkpoint/rerun_*.pth
 !results/
 !results/task1/
 !results/task2/
 !results/task3_formal/
 !results/task3_formal/*_seed42/
+!results/rerun/
+!results/rerun/no_fp/
+!results/rerun/linear/
+!results/rerun/dual/
 !results/**/*.csv
 !report/
 !report/**/*.py
