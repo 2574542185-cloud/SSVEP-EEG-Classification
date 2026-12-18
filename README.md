@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/36544398/README.md)
 # 基于连续时间神经网络与频率状态空间模型的 SSVEP 目标识别研究
 
 现代信号处理期末项目 · 第 4 组 · 主题一
