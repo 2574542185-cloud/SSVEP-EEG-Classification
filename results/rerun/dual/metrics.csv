@@ -1,0 +1,2 @@
+model,epoch,correct,n,accuracy,macro_f1,ms,params
+dual,11,2541,2800,0.9075,0.9077401170072882,7.323360000035401,26940
